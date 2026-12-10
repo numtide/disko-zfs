@@ -341,6 +341,18 @@ where
                 continue;
             };
 
+            // Compared first: creation-only properties (encryption, normalization, ...)
+            // report source "-" even when they hold the desired value.
+            if actual_property.value == desired_property.value {
+                log::trace!(
+                    "dataset {} property {} already set to {}, skip",
+                    dataset_name,
+                    desired_property_name,
+                    desired_property.value.to_string()
+                );
+                continue;
+            }
+
             if !actual_property
                 .source
                 .as_ref()
@@ -356,16 +368,6 @@ where
                     "cannot set property {} of dataset {} because source is {:?}",
                     desired_property_name, dataset_name, actual_property.source
                 ));
-                continue;
-            }
-
-            if actual_property.value == desired_property.value {
-                log::trace!(
-                    "dataset {} property {} already set to {}, skip",
-                    dataset_name,
-                    desired_property_name,
-                    desired_property.value.to_string()
-                );
                 continue;
             }
 
